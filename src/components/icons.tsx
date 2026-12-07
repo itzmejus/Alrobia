@@ -12,17 +12,18 @@ export function Bean(props: P) {
   );
 }
 
-export function Arrow(props: P) {
+// Directional arrows mirror automatically on right-to-left pages.
+export function Arrow({ className = "", ...props }: P) {
   return (
-    <svg viewBox="0 0 24 24" {...base} strokeWidth={1.5} {...props}>
+    <svg viewBox="0 0 24 24" {...base} strokeWidth={1.5} {...props} className={`rtl:-scale-x-100 ${className}`}>
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
 
-export function ArrowUpRight(props: P) {
+export function ArrowUpRight({ className = "", ...props }: P) {
   return (
-    <svg viewBox="0 0 24 24" {...base} strokeWidth={1.5} {...props}>
+    <svg viewBox="0 0 24 24" {...base} strokeWidth={1.5} {...props} className={`rtl:-scale-x-100 ${className}`}>
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   );
